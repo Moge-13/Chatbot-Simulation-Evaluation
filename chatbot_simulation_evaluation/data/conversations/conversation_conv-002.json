@@ -1,0 +1,62 @@
+[
+  {
+    "conversation_id": "conv-002",
+    "speaker": "user",
+    "message": "Hello, your software isn't working properly on my device. Can you help troubleshoot?",
+    "timestamp": "2025-09-12T10:11:22.341136"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:24.422225"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "user",
+    "message": "The problem is still happening. Can you escalate this to your technical team?",
+    "timestamp": "2025-09-12T10:11:24.422225"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:26.479568"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "user",
+    "message": "The problem is still happening. Can you escalate this to your technical team?",
+    "timestamp": "2025-09-12T10:11:26.479568"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:28.526383"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "user",
+    "message": "The problem is still happening. Can you escalate this to your technical team?",
+    "timestamp": "2025-09-12T10:11:28.526383"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:30.578969"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "user",
+    "message": "Okay, I'll try that and get back to you if it doesn't work. Thanks! FINISHED",
+    "timestamp": "2025-09-12T10:11:30.578969"
+  },
+  {
+    "conversation_id": "conv-002",
+    "speaker": "bot",
+    "message": "You're very welcome! Is there anything else I can help with?",
+    "timestamp": "2025-09-12T10:11:32.650350"
+  }
+]

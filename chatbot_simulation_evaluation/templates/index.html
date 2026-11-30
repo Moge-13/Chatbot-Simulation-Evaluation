@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Universal Chatbot Evaluator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>Universal Chatbot Evaluator</h1>
+                </div>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Checking...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Navigation Tabs -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="dashboard">
+                    <i class="fas fa-chart-dashboard"></i> Dashboard
+                </button>
+                <button class="tab-btn" data-tab="configure">
+                    <i class="fas fa-cog"></i> Configure Chatbot
+                </button>
+                <button class="tab-btn" data-tab="evaluate">
+                    <i class="fas fa-play-circle"></i> Run Evaluation
+                </button>
+                <button class="tab-btn" data-tab="history">
+                    <i class="fas fa-history"></i> History
+                </button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="configCount">{{ config_count }}</h3>
+                            <p>Configured Chatbots</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="evalCount">{{ eval_count }}</h3>
+                            <p>Total Evaluations</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Groq Llama</h3>
+                            <p>AI Model</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="serverStatus">Online</h3>
+                            <p>Server Status</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Evaluations -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-clock"></i> Recent Evaluations</h2>
+                        <button class="btn btn-secondary" onclick="loadHistory()">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="evaluations-list" id="recentEvaluations">
+                            <div class="no-data">
+                                <i class="fas fa-inbox"></i>
+                                <p>No evaluations yet. Configure a chatbot and run your first evaluation!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configure Tab -->
+            <div class="tab-content" id="configure">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-plus-circle"></i> Add New Chatbot Configuration</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="configForm" class="config-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="chatbotName">
+                                        <i class="fas fa-tag"></i> Chatbot Name
+                                    </label>
+                                    <input type="text" id="chatbotName" name="name" required 
+                                           placeholder="e.g., Customer Support Bot">
+                                </div>
+                                <div class="form-group">
+                                    <label for="apiUrl">
+                                        <i class="fas fa-link"></i> API URL
+                                    </label>
+                                    <input type="url" id="apiUrl" name="api_url" required 
+                                           placeholder="https://api.example.com/chat">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="method">
+                                        <i class="fas fa-exchange-alt"></i> HTTP Method
+                                    </label>
+                                    <select id="method" name="method" required>
+                                        <option value="POST">POST</option>
+                                        <option value="GET">GET</option>
+                                        <option value="PUT">PUT</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="timeout">
+                                        <i class="fas fa-clock"></i> Timeout (seconds)
+                                    </label>
+                                    <input type="number" id="timeout" name="timeout" value="30" min="5" max="120">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="headers">
+                                    <i class="fas fa-code"></i> Headers (JSON)
+                                </label>
+                                <textarea id="headers" name="headers" rows="3" 
+                                          placeholder='{"Content-Type": "application/json", "Authorization": "Bearer YOUR_TOKEN"}'></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="payloadTemplate">
+                                    <i class="fas fa-file-code"></i> Payload Template (JSON)
+                                </label>
+                                <textarea id="payloadTemplate" name="payload_template" rows="4" 
+                                          placeholder='{"message": "{{message}}", "session_id": "{{session_id}}"}'></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="responsePath">
+                                    <i class="fas fa-route"></i> Response Path
+                                </label>
+                                <input type="text" id="responsePath" name="response_path" 
+                                       placeholder="e.g., data.response or message">
+                                <small>Path to extract the chatbot response from API response (leave empty for auto-detection)</small>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Configuration
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                    <i class="fas fa-undo"></i> Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Saved Configurations -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-list"></i> Saved Configurations</h2>
+                        <button class="btn btn-secondary" onclick="loadConfigs()">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="configs-list" id="savedConfigs">
+                            <div class="no-data">
+                                <i class="fas fa-cog"></i>
+                                <p>No configurations yet. Add your first chatbot configuration above!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluate Tab -->
+            <div class="tab-content" id="evaluate">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-play-circle"></i> Run Chatbot Evaluation</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="evaluationForm" class="evaluation-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="configSelect">
+                                        <i class="fas fa-robot"></i> Select Chatbot
+                                    </label>
+                                    <select id="configSelect" name="config_id" required>
+                                        <option value="">Choose a chatbot configuration...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="conversationCount">
+                                        <i class="fas fa-comments"></i> Number of Conversations
+                                    </label>
+                                    <input type="number" id="conversationCount" name="conversation_count" 
+                                           value="3" min="1" max="20">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="domain">
+                                        <i class="fas fa-tags"></i> Domain
+                                    </label>
+                                    <select id="domain" name="domain" required>
+                                        <option value="general">General</option>
+                                        <option value="tech_support">Tech Support</option>
+                                        <option value="healthcare">Healthcare</option>
+                                        <option value="ecommerce">E-commerce</option>
+                                        <option value="finance">Finance</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="persona">
+                                        <i class="fas fa-user"></i> User Persona
+                                    </label>
+                                    <select id="persona" name="persona" required>
+                                        <option value="polite">Polite</option>
+                                        <option value="frustrated">Frustrated</option>
+                                        <option value="confused">Confused</option>
+                                        <option value="technical">Technical</option>
+                                        <option value="brief">Brief</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-large">
+                                    <i class="fas fa-play"></i> Start Evaluation
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Evaluation Progress -->
+                        <div class="evaluation-progress" id="evaluationProgress" style="display: none;">
+                            <div class="progress-header">
+                                <h3><i class="fas fa-cog fa-spin"></i> Running Evaluation...</h3>
+                                <p>This may take a few moments depending on the number of conversations.</p>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- Evaluation Results -->
+                        <div class="evaluation-results" id="evaluationResults" style="display: none;">
+                            <h3><i class="fas fa-chart-bar"></i> Evaluation Results</h3>
+                            <div class="results-grid" id="resultsGrid"></div>
+                            <div class="conversations-detail" id="conversationsDetail"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="history">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-history"></i> Evaluation History</h2>
+                        <button class="btn btn-secondary" onclick="loadHistory()">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="history-list" id="historyList">
+                            <div class="no-data">
+                                <i class="fas fa-history"></i>
+                                <p>No evaluation history yet. Run some evaluations to see results here!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <i class="fas fa-robot fa-3x fa-spin"></i>
+            <h3>Processing...</h3>
+            <p>Your evaluation is running...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

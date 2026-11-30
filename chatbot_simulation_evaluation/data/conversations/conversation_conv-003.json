@@ -1,0 +1,62 @@
+[
+  {
+    "conversation_id": "conv-003",
+    "speaker": "user",
+    "message": "Hello, I'm calling about getting a refund for my cancelled trip. How can I proceed?",
+    "timestamp": "2025-09-12T10:11:32.654854"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:34.700743"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:34.700743"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "bot",
+    "message": "Hi there! What can I assist you with?",
+    "timestamp": "2025-09-12T10:11:36.759046"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:36.759046"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:38.801424"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:38.801424"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:40.859336"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:40.859336"
+  },
+  {
+    "conversation_id": "conv-003",
+    "speaker": "bot",
+    "message": "Hi there! What can I assist you with?",
+    "timestamp": "2025-09-12T10:11:42.912076"
+  }
+]

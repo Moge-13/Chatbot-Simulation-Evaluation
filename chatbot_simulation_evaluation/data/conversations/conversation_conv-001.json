@@ -1,0 +1,62 @@
+[
+  {
+    "conversation_id": "conv-001",
+    "speaker": "user",
+    "message": "Hello, I'm calling about getting a refund for my cancelled trip. How can I proceed?",
+    "timestamp": "2025-09-12T10:11:12.008258"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "bot",
+    "message": "Hey! I'm here to help. What do you need?",
+    "timestamp": "2025-09-12T10:11:14.080613"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:14.080613"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "bot",
+    "message": "Hello! How can I help you today?",
+    "timestamp": "2025-09-12T10:11:16.158847"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:16.158847"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "bot",
+    "message": "Hello! How can I help you today?",
+    "timestamp": "2025-09-12T10:11:18.233682"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:18.233682"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "bot",
+    "message": "Hi there! What can I assist you with?",
+    "timestamp": "2025-09-12T10:11:20.296801"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "user",
+    "message": "I understand your position, but is there anything else you can do to help me with this refund?",
+    "timestamp": "2025-09-12T10:11:20.296801"
+  },
+  {
+    "conversation_id": "conv-001",
+    "speaker": "bot",
+    "message": "Hi there! What can I assist you with?",
+    "timestamp": "2025-09-12T10:11:22.341136"
+  }
+]
